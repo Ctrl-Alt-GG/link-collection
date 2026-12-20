@@ -1,6 +1,6 @@
 {{- $path := printf "icons/%s.svg" .name -}}
 {{- with resources.Get $path -}}
-  <span aria-hidden="true" class="{{ $.class }}">{{ .Content | safeHTML }}</span>
+  <span aria-hidden="true" class="shrink-0 *:size-full {{ $.class }}">{{ .Content | safeHTML }}</span>
 {{- else -}}
   {{ errorf "Missing icon: assets/%s" $path }}
 {{- end -}}

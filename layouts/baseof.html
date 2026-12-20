@@ -15,37 +15,33 @@
     {{ else }}
       <meta name="robots" content="noindex">
     {{ end }}
-    <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
+    <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
     <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
     {{ $css := resources.Get "css/compiled/main.css" }}
     {{ if hugo.IsProduction }}
       {{ $css = $css | minify | fingerprint }}
     {{ end }}
     <link rel="stylesheet" href="{{ $css.RelPermalink }}"{{ with $css.Data.Integrity }} integrity="{{ . }}"{{ end }}>
   </head>
-  <body class="mx-auto flex min-h-svh max-w-5xl flex-col px-5 text-neutral-950 antialiased sm:px-6 lg:px-10 dark:text-neutral-50">
-    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-300 py-5 sm:py-7 dark:border-neutral-700">
-      <div role="img" aria-label="{{ $page.Param "author.name" | markdownify | plainify | htmlUnescape }}" class="w-40 sm:w-48">
+  <body class="flex min-h-svh flex-col bg-neutral-50 text-neutral-900 antialiased dark:bg-neutral-900 dark:text-neutral-200">
+    <header class="border-t-4 border-brand-600 bg-accent p-4 text-center text-white dark:bg-accent-dark">
+      <div role="img" aria-label="{{ $page.Param "author.name" | markdownify | plainify | htmlUnescape }}" class="mx-auto w-fit *:h-10 *:w-auto sm:*:h-14">
         {{ (resources.Get "new_logo_long.svg").Content | safeHTML }}
       </div>
-      {{ with $page.Param "wifiPassword" }}
-        <div data-nosnippet class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-neutral-600 dark:text-neutral-300">
-          {{ partial "icon.html" (dict "name" "wifi" "class" "size-5 shrink-0") }}
-          {{ i18n "wifi_password" }}
-          <strong class="select-all font-mono wrap-anywhere text-neutral-950 dark:text-white">{{ . }}</strong>
-        </div>
+      {{ with $page.Param "author.headline" }}
+        <p class="mt-2 font-light text-white/75 italic sm:mt-3 sm:text-xl">{{ . | markdownify | emojify }}</p>
       {{ end }}
     </header>
-    <main class="my-auto py-6 md:py-12">
+    <main class="mx-auto w-full max-w-[45rem] flex-1 px-4 py-5 wrap-anywhere sm:px-6 sm:py-6">
       {{ block "main" $page }}{{ end }}
     </main>
-    <footer class="flex flex-wrap items-center justify-between gap-3 border-t border-neutral-300 py-4 text-sm text-neutral-600 sm:py-6 dark:border-neutral-700 dark:text-neutral-400">
-      <span>&copy; {{ site.Copyright }}</span>
-      <a class="flex items-center gap-1 hover:underline" href="https://www.ctrl-alt-gg.hu/" target="_blank" rel="me noopener noreferrer">
+    <footer class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 bg-accent p-4 text-sm text-white/75 dark:bg-accent-dark">
+      <a class="font-medium underline underline-offset-4 hover:text-white focus-visible:outline-white" href="https://www.ctrl-alt-gg.hu/" target="_blank" rel="me noopener noreferrer">
         {{ i18n "community_site" }}
-        {{ partial "icon.html" (dict "name" "arrow" "class" "size-4") }}
         <span class="sr-only">{{ i18n "new_tab" }}</span>
       </a>
+      <span>&copy; {{ site.Copyright }}</span>
     </footer>
   </body>
 </html>

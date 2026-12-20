@@ -1,17 +1,17 @@
 - id: link.homepage
-  translation: LAN home
+  translation: Homepage
 - id: link.care
-  translation: Support
+  translation: Care (support)
 - id: link.lobby
   translation: Lobby
 - id: link.bracket
-  translation: Brackets
+  translation: Bracket
 - id: link.streams
   translation: Streams
 - id: link.filehost
-  translation: File host
+  translation: Filehost
 - id: link.servers
-  translation: Game servers
+  translation: Serverlist
 - id: link.discord
   translation: Discord
 - id: link.steam
@@ -25,4 +25,4 @@
 - id: not_found
   translation: Page not found
 - id: back_home
-  translation: Back to LAN links
+  translation: Back to Spawn

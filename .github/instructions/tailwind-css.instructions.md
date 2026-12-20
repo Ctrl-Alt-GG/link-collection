@@ -49,8 +49,8 @@ Rules:
 - The current links share one button style. Add each `.link-<type>`
   selector to that block once, keeping the LAN services together and
   the social networks in alphabetical order.
-- LAN icons use the brand red tokens. For services with their own
-  colours, set the icon colour separately and check both themes.
+- Use Tabler outline icons in the same size and brand red for every
+  service, including Discord and Steam. Check both themes.
 - Light backgrounds need `@apply text-neutral-900;` so the label
   stays legible.
 - The neutral fallback is `.link { @apply bg-primary-700 text-white hover:brightness-90; }`.

@@ -40,8 +40,8 @@ pinned source.
   and optional event notice.
 - `config.toml` — all site configuration, including the `params.author.links`
   array that drives the link buttons.
-- `layouts/home.html` renders the links in configuration order.
-- `layouts/baseof.html` provides the head, wordmark, Wi-Fi details and footer.
+- `layouts/home.html` renders the Wi-Fi details and links in configuration order.
+- `layouts/baseof.html` provides the head, wordmark, tagline and footer.
 - `layouts/404.html` provides the error page for unknown URLs.
 - `layouts/_partials/icon.html` inlines a decorative SVG from `assets/icons/`.
 - `assets/css/main.css` — Tailwind source; `assets/css/compiled/main.css`
@@ -124,6 +124,8 @@ Rules:
 
 ## 7. Styling (Tailwind CSS v4)
 
+- Match the Ctrl-Alt-GG homepage header and footer and Care's list of links.
+  Use the existing wordmark and Tabler outline icons. Do not add AI art.
 - Entry: `assets/css/main.css` (`@import "tailwindcss"`, `@plugin
   "@tailwindcss/typography"`).
 - Do not edit `assets/css/compiled/main.css` by hand — it is git-ignored and

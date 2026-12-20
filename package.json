@@ -13,12 +13,15 @@
     "dev:hugo": "hugo server",
     "dev": "npm run build:css && (npm run dev:css & npm run dev:hugo)",
     "build:css": "tailwindcss -i ./assets/css/main.css -o ./assets/css/compiled/main.css",
-    "build:hugo": "hugo --environment production --minify --panicOnWarning --printI18nWarnings --printPathWarnings",
+    "build:hugo": "hugo --environment production --minify --cleanDestinationDir --panicOnWarning --printI18nWarnings --printPathWarnings",
     "build": "npm run build:css && npm run build:hugo"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.2.2",
     "@tailwindcss/typography": "^0.5.19",
     "tailwindcss": "^4.2.2"
+  },
+  "overrides": {
+    "postcss-selector-parser": "6.1.5"
   }
 }

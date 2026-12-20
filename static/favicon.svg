@@ -1,25 +1,21 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Created with Inkscape (http://www.inkscape.org/) -->
-
 <svg
    width="50.59972mm"
-   height="37.429928mm"
-   viewBox="0 0 50.59972 37.429928"
+   height="50.59972mm"
+   viewBox="0 -6.584896 50.59972 50.59972"
    version="1.1"
    id="svg18187"
-   xmlns="http://www.w3.org/2000/svg"
-   xmlns:svg="http://www.w3.org/2000/svg">
-  <defs
-     id="defs18184" />
-  <g
-     id="layer1"
-     transform="translate(-146.00019,-126.41079)">
-    <g
-       id="g1">
-      <path
-         id="path4-8-0-4-4"
-         d="m 151.89195,126.4108 c -3.11916,0 -4.50545,1.73287 -4.50545,4.15888 l -1.3863,29.11216 c 0,2.77261 1.73287,4.15888 4.50546,4.15888 h 41.58881 c 2.77258,0 4.50545,-1.38627 4.50545,-4.15888 l -1.38629,-29.11216 c 0,-2.42601 -1.3863,-4.15888 -4.50546,-4.15888 z"
-         style="fill:#aa0000;stroke-width:0.693146" />
+   xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs18184" />
+  <g id="layer1" transform="translate(-146.00019,-126.41079)">
+    <g id="g1">
+      <rect
+         x="146.00019"
+         y="119.825894"
+         width="50.59972"
+         height="50.59972"
+         rx="4.5"
+         style="fill:#aa0000" />
       <g
          aria-label="G"
          id="text4411-0-2-6-8"

@@ -1,4 +1,7 @@
 {{ define "main" }}
-  <h1 class="text-4xl font-bold tracking-tight">{{ i18n "not_found" }}</h1>
-  <a class="mt-5 inline-block underline underline-offset-4" href="{{ site.Home.RelPermalink }}">{{ i18n "back_home" }}</a>
+  <section class="py-12 text-center">
+    <p class="font-bold text-brand-600 dark:text-brand-300">404</p>
+    <h1 class="mt-2 text-3xl font-bold">{{ i18n "not_found" }}</h1>
+    <a class="mt-6 inline-block font-semibold underline underline-offset-4" href="{{ site.Home.RelPermalink }}">{{ i18n "back_home" }}</a>
+  </section>
 {{ end }}

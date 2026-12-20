@@ -18,26 +18,24 @@
   --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
   --color-brand-300: #ff7676;
   --color-brand-600: #aa0000;
+  --color-brand-700: #770000;
+  --color-accent: var(--color-brand-700);
+  --color-accent-dark: #130404;
   --color-neutral-50: var(--color-gray-50);
   --color-neutral-200: var(--color-gray-200);
-  --color-neutral-300: var(--color-gray-300);
   --color-neutral-400: var(--color-gray-400);
+  --color-neutral-500: var(--color-gray-500);
   --color-neutral-600: var(--color-gray-600);
   --color-neutral-700: var(--color-gray-700);
   --color-neutral-800: var(--color-gray-800);
   --color-neutral-900: var(--color-gray-900);
-  --color-neutral-950: var(--color-gray-950);
   --color-primary-400: var(--color-purple-400);
   --color-primary-700: var(--color-purple-700);
 }
 
 @layer base {
-  body {
-    @apply bg-stone-50 dark:bg-neutral-950;
-  }
-
   a:focus-visible {
-    @apply outline-3 outline-offset-4 outline-brand-600 dark:outline-brand-300;
+    @apply outline-3 outline-offset-2 outline-blue-600 dark:outline-blue-300;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -55,22 +53,16 @@
 
 @layer components {
   .link {
-    @apply flex items-center gap-3 rounded-xl border border-b-4 border-transparent bg-primary-700 px-4 py-3 font-semibold text-white hover:brightness-90;
-    @apply md:px-3 md:py-7 lg:gap-4 lg:px-6 lg:text-lg;
+    @apply flex min-h-12 items-center gap-3 bg-primary-700 px-3 py-2 text-[0.9375rem] leading-snug font-semibold text-white hover:brightness-90;
+    @apply sm:min-h-13 sm:gap-4 sm:px-5 sm:text-base;
   }
 
   .link-homepage, .link-care, .link-lobby, .link-bracket, .link-streams,
   .link-filehost, .link-servers, .link-discord, .link-steam {
-    @apply border-neutral-300 bg-white text-neutral-950 hover:border-brand-600 hover:brightness-100;
-    @apply dark:border-neutral-700 dark:bg-neutral-800 dark:text-white dark:hover:border-brand-300;
+    @apply bg-transparent text-neutral-900 hover:text-brand-600 hover:brightness-100 dark:text-white dark:hover:text-brand-300;
 
-    &:not(.link-discord, .link-steam) .link-icon {
+    & .link-icon {
       @apply text-brand-600 dark:text-brand-300;
     }
-  }
-
-  .link-discord .link-icon {
-    color: #5865f2;
-    @apply dark:text-indigo-300;
   }
 }

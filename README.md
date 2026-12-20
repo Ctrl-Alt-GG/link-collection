@@ -27,10 +27,14 @@ reloads the page as you edit.
   above the links.
 - Edit `params.author.links` in [config.toml](config.toml) to change the
   destinations or their order. Leave planned services commented out.
-- For a new link, give it an SVG in `assets/icons/` and an English label
-  in [i18n/en.yaml](i18n/en.yaml). Include its `.link-<type>` selector
-  in [assets/css/main.css](assets/css/main.css) to use the shared button
+- For a new link, use an outline SVG from [Tabler Icons](https://tabler.io/icons)
+  in `assets/icons/` and an English label in [i18n/en.yaml](i18n/en.yaml).
+  Include its `.link-<type>` selector in [assets/css/main.css](assets/css/main.css) to use the shared row
   style. Unstyled types use the purple fallback.
+
+The icons come from the `icons/outline` directory of `@tabler/icons`.
+The original icon name is in each SVG's class. The site includes the
+[Tabler Icons license](static/tabler-icons-LICENSE.txt).
 
 For example, the first entry below uses `assets/icons/care.svg` and
 `link.care`. The second shows the optional overrides.
