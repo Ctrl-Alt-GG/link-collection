@@ -2,18 +2,18 @@
   "name": "cag-spawn",
   "version": "1.0.0",
   "private": true,
-  "description": "Ctrl-Alt-GG Spawn — the link-collection landing pad people open during the event.",
+  "description": "Event links for the Ctrl-Alt-GG LAN.",
   "author": "Ctrl-Alt-GG",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "dev:css": "tailwindcss -i ./assets/css/main.css -o ./assets/css/compiled/main.css --watch",
+    "dev:css": "npm run build:css -- --watch=always",
     "dev:hugo": "hugo server",
     "dev": "npm run build:css && (npm run dev:css & npm run dev:hugo)",
     "build:css": "tailwindcss -i ./assets/css/main.css -o ./assets/css/compiled/main.css",
-    "build:hugo": "hugo",
+    "build:hugo": "hugo --environment production --minify --panicOnWarning --printI18nWarnings --printPathWarnings",
     "build": "npm run build:css && npm run build:hugo"
   },
   "devDependencies": {

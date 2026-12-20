@@ -7,13 +7,9 @@ applyTo: 'assets/css/**/*.css'
 
 ## Entry point
 
-`assets/css/main.css` is the single source file. Keep these at the top:
-
-```css
-@import "tailwindcss";
-@plugin "@tailwindcss/typography";
-@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
-```
+`assets/css/main.css` is the single source file. Keep the Tailwind
+import, the explicit sources for layouts and content, the typography
+plugin and the custom dark variant together at the top.
 
 The compiled output lives under `assets/css/compiled/` and is
 **git-ignored**. Never edit compiled files, never commit them.
@@ -25,7 +21,6 @@ Shared tokens live in `@theme { … }`:
 - Brand palette: `--color-brand-*` (cross-site red, mirrored across
   `care`, `homepage`, and `spawn`).
 - Typography: `--font-sans` (Inter-first fallback chain).
-- Radius / elevation: `--radius-*`, `--shadow-*`.
 - **Palette aliases**:
   - `--color-neutral-*` → Tailwind `--color-gray-*`.
   - `--color-primary-*` → Tailwind `--color-purple-*`.
@@ -51,12 +46,11 @@ Each `link-<type>` used in `config.toml` should have a matching
 
 Rules:
 
-- Keep one block per link type. Alphabetise within the "social
-  network" group; keep the CAG-specific group (`.link-servers`,
-  `.link-lobby`, `.link-files`, `.link-homepage`, `.link-speedtest`,
-  `.link-gcalendar`, `.link-care`) together.
-- Use brand colours of the target service when there is an established
-  identity. Otherwise use a gradient made from CAG tokens.
+- The current links share one button style. Add each `.link-<type>`
+  selector to that block once, keeping the LAN services together and
+  the social networks in alphabetical order.
+- LAN icons use the brand red tokens. For services with their own
+  colours, set the icon colour separately and check both themes.
 - Light backgrounds need `@apply text-neutral-900;` so the label
   stays legible.
 - The neutral fallback is `.link { @apply bg-primary-700 text-white hover:brightness-90; }`.

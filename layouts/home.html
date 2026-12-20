@@ -1,0 +1,42 @@
+{{ define "main" }}
+  {{ $page := . }}
+  <div class="mb-5 flex items-center justify-between gap-3 sm:mb-8">
+    <div>
+      <h1 id="links" class="text-3xl font-extrabold tracking-tight min-[360px]:text-4xl sm:text-6xl">{{ $page.Title }}</h1>
+      {{ with $page.Param "author.headline" }}
+        <p class="mt-2 font-mono text-neutral-600 sm:text-lg dark:text-neutral-400">{{ . | markdownify | emojify }}</p>
+      {{ end }}
+    </div>
+    {{ with resources.Get "computer.svg" | fingerprint }}
+      <img class="w-24 sm:w-48" src="{{ .RelPermalink }}" width="192" height="112" alt="">
+    {{ end }}
+  </div>
+
+  {{ with $page.Content }}
+    <div class="prose mb-6 dark:prose-invert">{{ . }}</div>
+  {{ end }}
+  <nav aria-labelledby="links" class="grid gap-2 md:grid-cols-3 md:gap-4">
+    {{ range $page.Param "author.links" }}
+      {{ range $type, $link := . }}
+        {{ if not (reflect.IsMap $link) }}
+          {{ $link = dict "href" $link }}
+        {{ end }}
+        {{ $href := strings.TrimSpace (or $link.href "") }}
+        {{ $text := strings.TrimSpace (or $link.text (i18n (printf "link.%s" $type))) }}
+        {{ $target := $link.target | default "_blank" }}
+        {{ if not (and $href $text) }}
+          {{ errorf "Link %q needs a URL and a label" $type }}
+        {{ end }}
+        <a class="link link-{{ $type }}" href="{{ $href }}" target="{{ $target }}" rel="me noopener noreferrer"
+          {{ with $link.title }}title="{{ . | markdownify | plainify | htmlUnescape }}"{{ end }}>
+          {{ partial "icon.html" (dict "name" (or $link.icon $type) "class" "link-icon size-6 shrink-0 lg:size-7") }}
+          <span class="wrap-anywhere">{{ $text | emojify }}</span>
+          {{ if eq $target "_blank" }}
+            {{ partial "icon.html" (dict "name" "arrow" "class" "ml-auto size-4 shrink-0 opacity-60") }}
+            <span class="sr-only">{{ i18n "new_tab" }}</span>
+          {{ end }}
+        </a>
+      {{ end }}
+    {{ end }}
+  </nav>
+{{ end }}

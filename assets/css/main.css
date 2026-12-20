@@ -1,9 +1,7 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "../../layouts";
+@source "../../content";
 @plugin "@tailwindcss/typography";
-@source inline("{bg,text,border,decoration,ring,fill,stroke}-primary-{50,100,200,300,400,500,600,700,800,900,950}");
-@source inline("{bg,text,border,decoration,ring,fill,stroke}-brand-{50,100,200,300,400,500,600,700,800,900}");
-@source inline("from-brand-{600,700,800,900} to-brand-{600,700,800,900}");
-@source inline("bg-surface text-on-surface bg-surface-alt bg-surface-card border-border");
 
 @custom-variant dark {
   &:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *) {
@@ -16,175 +14,30 @@
   }
 }
 
-/* ── Adaptive surface / border tokens ───────────────────────────
-   Switch between light and dark values automatically.
-   Exposed as Tailwind utilities via @theme inline below.
-   ─────────────────────────────────────────────────────────────── */
-:root {
-  --surface:       var(--color-gray-50);
-  --on-surface:    var(--color-gray-900);
-  --surface-alt:   var(--color-gray-100);
-  --surface-card:  var(--color-white);
-  --border:        var(--color-gray-200);
-
-  --color-neutral-950: var(--color-gray-950, #030712);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --surface:       var(--color-gray-900);
-    --on-surface:    var(--color-gray-200);
-    --surface-alt:   var(--color-gray-800);
-    --surface-card:  var(--color-gray-800);
-    --border:        var(--color-gray-600);
-  }
-}
-
-[data-theme="dark"] {
-  --surface:       var(--color-gray-900);
-  --on-surface:    var(--color-gray-200);
-  --surface-alt:   var(--color-gray-800);
-  --surface-card:  var(--color-gray-800);
-  --border:        var(--color-gray-600);
-}
-
-@theme inline {
-  --color-surface:      var(--surface);
-  --color-on-surface:   var(--on-surface);
-  --color-surface-alt:  var(--surface-alt);
-  --color-surface-card: var(--surface-card);
-  --color-border:       var(--border);
-}
-
-/* ──────────────────────────────────────────────────────────────────
-   Ctrl-Alt-GG shared design tokens (mirrored across all three CAG
-   properties). Spawn keeps purple as the functional accent — the
-   event-portal vibe — while inheriting the brand red palette for
-   cross-brand highlights and the shared Inter typography.
-   ────────────────────────────────────────────────────────────────── */
 @theme {
-  /* Ctrl-Alt-GG brand red (cross-brand accent). */
-  --color-brand-50:  #fff1f1;
-  --color-brand-100: #ffd9d9;
-  --color-brand-200: #ffb3b3;
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
   --color-brand-300: #ff7676;
-  --color-brand-400: #f14848;
-  --color-brand-500: #dd2525;
   --color-brand-600: #aa0000;
-  --color-brand-700: #770000;
-  --color-brand-800: #560000;
-  --color-brand-900: #3d0000;
-
-  /* Dark-mode gradient stops for [color-scheme:dark] branded regions (header,
-     footer). These match the values used by the homepage and care sites, defined
-     here once to avoid magic-number duplication across partials. */
-  --color-brand-dark-from: #130404;
-  --color-brand-dark-to:   #1e0606;
-
-  /* Typography — Inter first, system fallback. */
-  --font-sans: "Inter", "Inter var", ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans",
-    Arial, sans-serif;
-
-  /* Alias neutral -> gray and primary -> purple to preserve Spawn's palette. */
   --color-neutral-50: var(--color-gray-50);
-  --color-neutral-100: var(--color-gray-100);
   --color-neutral-200: var(--color-gray-200);
   --color-neutral-300: var(--color-gray-300);
   --color-neutral-400: var(--color-gray-400);
-  --color-neutral-500: var(--color-gray-500);
   --color-neutral-600: var(--color-gray-600);
   --color-neutral-700: var(--color-gray-700);
   --color-neutral-800: var(--color-gray-800);
   --color-neutral-900: var(--color-gray-900);
-  --color-neutral-950: var(--color-gray-950, #030712);
-
-  --color-primary-50: var(--color-purple-50);
-  --color-primary-100: var(--color-purple-100);
-  --color-primary-200: var(--color-purple-200);
-  --color-primary-300: var(--color-purple-300);
+  --color-neutral-950: var(--color-gray-950);
   --color-primary-400: var(--color-purple-400);
-  --color-primary-500: var(--color-purple-500);
-  --color-primary-600: var(--color-purple-600);
   --color-primary-700: var(--color-purple-700);
-  --color-primary-800: var(--color-purple-800);
-  --color-primary-900: var(--color-purple-900);
-  --color-primary-950: var(--color-purple-950);
-
-  /* Radius tokens — exposed as Tailwind utilities (rounded-card, rounded-pill, rounded-panel). */
-  --radius-pill:  9999px;
-  --radius-card:  0.875rem;
-  --radius-panel: 1.25rem;
-
-  /* Elevation tokens — exposed as Tailwind utilities (shadow-card, shadow-panel). */
-  --shadow-card:  0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.08);
-  --shadow-panel: 0 2px 4px rgb(0 0 0 / 0.05), 0 20px 50px rgb(0 0 0 / 0.12);
 }
 
 @layer base {
-  /* Subtle brand glow at the top of the page — mirrors the homepage's header gradient
-     into the body so the header flows naturally into the surface instead of sitting
-     as an isolated red bar. */
   body {
-    background-image: radial-gradient(
-      ellipse 160% 28% at 50% 0%,
-      color-mix(in srgb, var(--color-brand-800) 16%, transparent),
-      transparent
-    );
+    @apply bg-stone-50 dark:bg-neutral-950;
   }
 
-  /* Prose typography customisation (replaces the v3 JS theme.extend.typography). */
-  .prose {
-    --tw-prose-body: var(--color-neutral-700);
-    --tw-prose-headings: var(--color-neutral-800);
-    --tw-prose-lead: var(--color-neutral-500);
-    --tw-prose-links: var(--color-primary-700);
-    --tw-prose-bold: var(--color-neutral-900);
-    --tw-prose-counters: var(--color-neutral-800);
-    --tw-prose-bullets: var(--color-neutral-500);
-    --tw-prose-hr: var(--color-neutral-200);
-    --tw-prose-quotes: var(--color-neutral-700);
-    --tw-prose-quote-borders: var(--color-primary-200);
-    --tw-prose-captions: var(--color-neutral-500);
-    --tw-prose-code: var(--color-primary-700);
-    --tw-prose-pre-code: var(--color-neutral-700);
-    --tw-prose-pre-bg: var(--color-neutral-50);
-    --tw-prose-th-borders: var(--color-neutral-500);
-    --tw-prose-td-borders: var(--color-neutral-300);
-    --tw-prose-invert-body: var(--color-neutral-300);
-    --tw-prose-invert-headings: var(--color-neutral-50);
-    --tw-prose-invert-lead: var(--color-neutral-500);
-    --tw-prose-invert-links: var(--color-primary-400);
-    --tw-prose-invert-bold: var(--color-neutral-100);
-    --tw-prose-invert-counters: var(--color-neutral-400);
-    --tw-prose-invert-bullets: var(--color-neutral-600);
-    --tw-prose-invert-hr: var(--color-neutral-500);
-    --tw-prose-invert-quotes: var(--color-neutral-200);
-    --tw-prose-invert-quote-borders: var(--color-primary-900);
-    --tw-prose-invert-captions: var(--color-neutral-400);
-    --tw-prose-invert-code: var(--color-primary-400);
-    --tw-prose-invert-pre-code: var(--color-neutral-200);
-    --tw-prose-invert-pre-bg: var(--color-neutral-700);
-    --tw-prose-invert-th-borders: var(--color-neutral-500);
-    --tw-prose-invert-td-borders: var(--color-neutral-700);
-  }
-
-  .prose a {
-    @apply underline decoration-primary-300 font-medium;
-  }
-  .prose a:hover {
-    @apply text-white no-underline bg-primary-600 rounded-[0.09rem];
-  }
-  .prose a code {
-    @apply text-[var(--tw-prose-code)];
-  }
-
-  .prose kbd {
-    @apply bg-neutral-200 py-[0.1rem] px-[0.4rem] rounded text-[0.9rem] font-semibold;
-  }
-
-  .prose mark {
-    @apply text-neutral-800 bg-primary-200 py-[0.1rem] px-[0.2rem] rounded-[0.12rem];
+  a:focus-visible {
+    @apply outline-3 outline-offset-4 outline-brand-600 dark:outline-brand-300;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -195,198 +48,29 @@
       @apply text-neutral-200 bg-neutral-700;
     }
     .prose-invert mark {
-      @apply bg-primary-400;
+      @apply bg-primary-400 text-neutral-900;
     }
   }
 }
 
 @layer components {
-  /* Links — elevated card buttons aligned with the homepage's card design language. */
   .link {
-    @apply bg-primary-700 text-white;
-    box-shadow: var(--shadow-card);
-    transition: transform 200ms ease, filter 200ms ease, box-shadow 200ms ease;
+    @apply flex items-center gap-3 rounded-xl border border-b-4 border-transparent bg-primary-700 px-4 py-3 font-semibold text-white hover:brightness-90;
+    @apply md:px-3 md:py-7 lg:gap-4 lg:px-6 lg:text-lg;
   }
 
-  .link:hover {
-    transform: translateY(-2px);
-    filter: brightness(0.95);
-    box-shadow: var(--shadow-panel);
+  .link-homepage, .link-care, .link-lobby, .link-bracket, .link-streams,
+  .link-filehost, .link-servers, .link-discord, .link-steam {
+    @apply border-neutral-300 bg-white text-neutral-950 hover:border-brand-600 hover:brightness-100;
+    @apply dark:border-neutral-700 dark:bg-neutral-800 dark:text-white dark:hover:border-brand-300;
+
+    &:not(.link-discord, .link-steam) .link-icon {
+      @apply text-brand-600 dark:text-brand-300;
+    }
   }
 
-  .link:focus-visible {
-    transform: translateY(-2px);
-    filter: brightness(0.95);
-    box-shadow: var(--shadow-panel);
-  }
-
-  .link-amazon {
-    @apply text-neutral-900 bg-[#ff9900];
-  }
-  .link-apple {
-    @apply bg-[#333];
-  }
-  .link-bandcamp {
-    @apply bg-[#1da0c3];
-  }
-  .link-bluesky {
-    @apply bg-[#0084ff] bg-[linear-gradient(2.35619rad,#5a72fa_0%,#0084ff_100%)];
-  }
-  .link-codepen {
-    @apply bg-[#1e1f26];
-  }
-  .link-dev {
-    @apply bg-[#0a0a0a];
-  }
-  .link-discord {
-    @apply bg-[#7289da];
-  }
-  .link-dribbble {
-    @apply bg-[#ea4c89];
-  }
-  .link-facebook {
-    @apply bg-[#1877f2];
-  }
-  .link-flickr {
-    @apply bg-[#ff0184];
-  }
-  .link-foursquare {
-    @apply bg-[#0732a2];
-  }
-  .link-github {
-    @apply bg-[#333];
-  }
-  .link-gitlab {
-    @apply bg-[#554488];
-  }
-  .link-google {
-    @apply bg-[#4285f4];
-  }
-  .link-instagram {
-    @apply bg-[#c13584] bg-[linear-gradient(45deg,#405de6,#5851db,#833ab4,#c13584,#e1306c,#fd1d1d)];
-  }
-  .link-keybase {
-    @apply bg-[#33a0ff];
-  }
-  .link-kickstarter {
-    @apply text-neutral-900 bg-[#06ce78];
-  }
-  .link-lastfm {
-    @apply bg-[#d51007];
-  }
-  .link-linkedin {
-    @apply bg-[#0077b5];
-  }
-  .link-mastodon {
-    @apply bg-[#6364ff];
-  }
-  .link-medium {
-    @apply bg-[#00ab6c];
-  }
-  .link-microsoft {
-    @apply bg-[#08a6f0];
-  }
-  .link-orcid {
-    @apply bg-[#a6ce39];
-  }
-  .link-patreon {
-    @apply bg-[#ff434d];
-  }
-  .link-pinterest {
-    @apply bg-[#e60023];
-  }
-  .link-reddit {
-    @apply bg-[#ff4500];
-  }
-  .link-researchgate {
-    @apply bg-[#40ba9c];
-  }
-  .link-slack {
-    @apply bg-[#4a154b];
-  }
-  .link-snapchat {
-    @apply text-neutral-900 bg-[#fffc00];
-  }
-  .link-soundcloud {
-    @apply bg-[#ff8800] bg-[linear-gradient(120deg,#ff8800,#ff3300)];
-  }
-  .link-spotify {
-    @apply bg-[#1db954];
-  }
-  .link-steam {
-    @apply bg-black;
-  }
-  .link-telegram {
-    @apply bg-[#25a3e1];
-  }
-  .link-threads {
-    @apply bg-black;
-  }
-  .link-tiktok {
-    @apply bg-[#fe2d55];
-  }
-  .link-tumblr {
-    @apply bg-[#001935];
-  }
-  .link-twitch {
-    @apply bg-[#9146ff];
-  }
-  .link-twitter {
-    @apply bg-[#3f88de];
-  }
-  .link-whatsapp {
-    @apply bg-[#45d82c] bg-[linear-gradient(120deg,#12990b,#45d82c)];
-  }
-  .link-x {
-    @apply bg-black;
-  }
-  .link-youtube {
-    @apply bg-[#ff0000];
-  }
-  .link-stack-exchange {
-    @apply bg-[#0095ff];
-  }
-  .link-stack-overflow {
-    @apply bg-[#f48024];
-  }
-
-  /* Ctrl-Alt-GG site links */
-  .link-servers {
-    @apply bg-[#6366f1] bg-[linear-gradient(90deg,#6366f1_0%,#a855f7_50%,#ec4899_100%)];
-  }
-  /* Lobby: pastel pink-to-blue gradient — the lobby site's signature palette. */
-  .link-lobby {
-    @apply bg-gradient-to-bl from-[#f5bfd3] to-[#77abe6] text-neutral-900;
-  }
-  .link-files {
-    @apply bg-[#10b981] bg-[linear-gradient(90deg,#10b981_0%,#eab308_50%,#f97316_100%)];
-  }
-  /* Homepage: brand-red gradient — mirrors the ctrl-alt-gg.hu header exactly. */
-  .link-homepage {
-    @apply bg-gradient-to-br from-brand-800 to-brand-700;
-  }
-  .link-speedtest {
-    @apply bg-[#ff0080] bg-[linear-gradient(135deg,#ff0080_0%,#ffea00_50%,#00ff9d_100%)];
-  }
-  .link-gcalendar {
-    @apply bg-[#8a2be2] bg-[linear-gradient(270deg,#8a2be2_0%,#00ffff_33%,#ff69b4_66%,#32cd32_100%)];
-  }
-  /* Care: blue-600 — mirrors care.ctrl-alt-gg.hu's primary action colour. */
-  .link-care {
-    @apply bg-blue-600;
-  }
-  .link-bracket {
-    @apply bg-teal-700;
-  }
-  .link-streams {
-    @apply bg-cyan-600;
-  }
-  .link-filehost {
-    @apply bg-amber-600 text-neutral-950;
-  }
-
-  /* Chroma syntax highlighting container */
-  .prose .chroma {
-    @apply rounded-md bg-neutral-50 text-neutral-700 dark:bg-neutral-700 dark:text-neutral-200;
+  .link-discord .link-icon {
+    color: #5865f2;
+    @apply dark:text-indigo-300;
   }
 }

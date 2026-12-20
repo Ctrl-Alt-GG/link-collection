@@ -1,0 +1,51 @@
+{{- $page := . -}}
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    {{ $title := cond $page.IsHome $page.Title (i18n "not_found") }}
+    <title>{{ $title | markdownify | plainify | htmlUnescape }} | {{ site.Title | markdownify | plainify | htmlUnescape }}</title>
+    {{ if $page.IsHome }}
+      <meta name="description" content="{{ $page.Description | markdownify | plainify | htmlUnescape }}">
+      <link rel="canonical" href="{{ $page.Permalink }}">
+      {{ partial "opengraph.html" $page }}
+      {{ partial "twitter_cards.html" $page }}
+    {{ else }}
+      <meta name="robots" content="noindex">
+    {{ end }}
+    <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
+    <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+    {{ $css := resources.Get "css/compiled/main.css" }}
+    {{ if hugo.IsProduction }}
+      {{ $css = $css | minify | fingerprint }}
+    {{ end }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}"{{ with $css.Data.Integrity }} integrity="{{ . }}"{{ end }}>
+  </head>
+  <body class="mx-auto flex min-h-svh max-w-5xl flex-col px-5 text-neutral-950 antialiased sm:px-6 lg:px-10 dark:text-neutral-50">
+    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-300 py-5 sm:py-7 dark:border-neutral-700">
+      <div role="img" aria-label="{{ $page.Param "author.name" | markdownify | plainify | htmlUnescape }}" class="w-40 sm:w-48">
+        {{ (resources.Get "new_logo_long.svg").Content | safeHTML }}
+      </div>
+      {{ with $page.Param "wifiPassword" }}
+        <div data-nosnippet class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-neutral-600 dark:text-neutral-300">
+          {{ partial "icon.html" (dict "name" "wifi" "class" "size-5 shrink-0") }}
+          {{ i18n "wifi_password" }}
+          <strong class="select-all font-mono wrap-anywhere text-neutral-950 dark:text-white">{{ . }}</strong>
+        </div>
+      {{ end }}
+    </header>
+    <main class="my-auto py-6 md:py-12">
+      {{ block "main" $page }}{{ end }}
+    </main>
+    <footer class="flex flex-wrap items-center justify-between gap-3 border-t border-neutral-300 py-4 text-sm text-neutral-600 sm:py-6 dark:border-neutral-700 dark:text-neutral-400">
+      <span>&copy; {{ site.Copyright }}</span>
+      <a class="flex items-center gap-1 hover:underline" href="https://www.ctrl-alt-gg.hu/" target="_blank" rel="me noopener noreferrer">
+        {{ i18n "community_site" }}
+        {{ partial "icon.html" (dict "name" "arrow" "class" "size-4") }}
+        <span class="sr-only">{{ i18n "new_tab" }}</span>
+      </a>
+    </footer>
+  </body>
+</html>

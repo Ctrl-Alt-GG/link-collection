@@ -1,4 +1,7 @@
 *
 !Dockerfile
+!.nvmrc
+!config.toml
+!nginx.conf
 !public/
 !public/**

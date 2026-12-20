@@ -36,15 +36,14 @@ pinned source.
 
 ## 3. Repository shape (conventions, not inventory)
 
-- `content/_index.md` — the homepage copy (welcome blurb, Wi-Fi password,
-  …). Short and on-the-day content; no other content pages.
+- `content/_index.md` holds the homepage title, description, Wi-Fi password
+  and optional event notice.
 - `config.toml` — all site configuration, including the `params.author.links`
   array that drives the link buttons.
-- `layouts/index.html` — the root template. Iterates `params.author.links`
-  and renders each entry as a `<a class="link link-{type}">` button.
-- `layouts/_default/baseof.html` — page scaffold.
-- `layouts/partials/` — `head.html`, `head/` (for nested head partials such
-  as `head/css.html` and `head/favicon.html`), `footer.html`, `icon.html`.
+- `layouts/home.html` renders the links in configuration order.
+- `layouts/baseof.html` provides the head, wordmark, Wi-Fi details and footer.
+- `layouts/404.html` provides the error page for unknown URLs.
+- `layouts/_partials/icon.html` inlines a decorative SVG from `assets/icons/`.
 - `assets/css/main.css` — Tailwind source; `assets/css/compiled/main.css`
   is generated at build time (git-ignored).
 - `assets/icons/` — SVG icon set used by the `icon.html` partial (`{name}.svg`
@@ -81,7 +80,7 @@ entry is a **one-key TOML table** where the **key is the link type** and the
   name = "Ctrl-Alt-GG"
   headline = "GL&HF, IRL."
   links = [
-    { homepage = { href = "https://www.ctrl-alt-gg.hu", text = "Homepage" } },
+    { homepage = "https://home.ctrl-alt-gg.hu" },
     { care     = { href = "https://care.ctrl-alt-gg.hu", text = "Support page (Care)" } },
     { lobby    = { href = "https://lobby.ctrl-alt-gg.hu", text = "Lobby" } },
     { discord  = "https://discord.gg/…" },
@@ -89,7 +88,7 @@ entry is a **one-key TOML table** where the **key is the link type** and the
   ]
 ```
 
-The template (`layouts/index.html`) resolves each entry this way:
+The template (`layouts/home.html`) resolves each entry this way:
 
 - `$type` (the map key) selects the CSS class (`link-<type>`) and the
   default icon (`assets/icons/<type>.svg`).
@@ -109,7 +108,7 @@ Rules:
    `@layer components` in `assets/css/main.css`. Missing styles fall back
    to the neutral `.link` purple, which is visually valid but uninspired.
 4. Keep commented-out entries in place when they represent future event
-   components (servers, files, speedtest) — the file is the product
+   components (files, speedtest, calendar, Facebook) — the file is the product
    roadmap.
 
 ## 6. Templating conventions

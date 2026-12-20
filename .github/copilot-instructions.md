@@ -5,7 +5,7 @@ this file only lists always-true invariants so Copilot Chat never breaks them.
 
 ## Stack
 
-Hugo (extended) + Tailwind CSS v4 + Node.js, deployed to Azure Static Web Apps.
+Hugo (standard) + Tailwind CSS v4 + Node.js, deployed to Azure Static Web Apps.
 Do **not** hard-code versions — read `.nvmrc`, `engines` in `package.json`, and
 `module.hugoVersion` in `config.toml`.
 

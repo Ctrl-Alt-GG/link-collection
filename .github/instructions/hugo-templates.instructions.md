@@ -7,9 +7,9 @@ applyTo: 'layouts/**/*.html'
 
 ## Entry points
 
-- `layouts/_default/baseof.html` wraps every page.
-- `layouts/index.html` is the homepage (list of links). Most changes
-  happen either here or in `layouts/partials/`.
+- `layouts/baseof.html` wraps every page.
+- `layouts/home.html` is the homepage (list of links). Most changes
+  happen either here or in `layouts/_partials/`.
 
 ## Idioms
 
@@ -27,8 +27,8 @@ applyTo: 'layouts/**/*.html'
 
 ## Link rendering contract
 
-`layouts/index.html` reads `site.Params.Author.links` and for each
-one-key map `{ <type> = <value> }`:
+`layouts/home.html` reads `$page.Param "author.links"`. Each entry is
+a one-key map of the form `{ <type> = <value> }`.
 
 - `<type>` drives the class (`link-<type>`) **and** the icon filename
   (`assets/icons/<type>.svg`) by default.
@@ -37,9 +37,8 @@ one-key map `{ <type> = <value> }`:
 - When `<value>` is a table, fields `href`, `icon`, `text`, `target`,
   `title` override the defaults.
 
-Do not refactor this contract lightly — the table-or-string
-polymorphism is intentional (short syntax for simple social links,
-verbose syntax for CAG portal entries).
+Keep both forms working. A text override can supply the label even
+when the type has no translation.
 
 ## Internationalisation
 

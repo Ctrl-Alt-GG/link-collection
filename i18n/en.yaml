@@ -1,24 +1,28 @@
+- id: link.homepage
+  translation: LAN home
+- id: link.care
+  translation: Support
+- id: link.lobby
+  translation: Lobby
+- id: link.bracket
+  translation: Brackets
+- id: link.streams
+  translation: Streams
+- id: link.filehost
+  translation: File host
+- id: link.servers
+  translation: Game servers
 - id: link.discord
   translation: Discord
 - id: link.steam
   translation: Steam
-- id: link.homepage
-  translation: Homepage
-- id: link.care
-  translation: Support page (Care)
-- id: link.lobby
-  translation: Lobby
-- id: link.bracket
-  translation: Bracket
-- id: link.streams
-  translation: Streams
-- id: link.filehost
-  translation: Filehost
-- id: footer_family_label
-  translation: Also
-- id: family_homepage
-  translation: Homepage
-- id: family_care
-  translation: Care
-- id: family_lobby
-  translation: Lobby
+- id: wifi_password
+  translation: Wi-Fi password
+- id: community_site
+  translation: Ctrl-Alt-GG website
+- id: new_tab
+  translation: (opens in a new tab)
+- id: not_found
+  translation: Page not found
+- id: back_home
+  translation: Back to LAN links

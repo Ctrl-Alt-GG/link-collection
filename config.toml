@@ -1,21 +1,22 @@
+baseURL = "https://spawn.ctrl-alt-gg.hu/"
 title = "Ctrl-Alt-GG"
 copyright = "2025-2026 Ctrl-Alt-GG"
 
 enableEmoji = true
 enableRobotsTXT = true
-disableKinds = ["taxonomy", "term"]
+disableKinds = ["taxonomy", "term", "rss"]
 
 [params.author]
   name = "Ctrl-Alt-GG"
   headline = "GL&HF, IRL."
   links = [
-    { homepage = { href = "https://home.ctrl-alt-gg.hu", text = "Homepage" } },
-    { care = { href = "https://care.ctrl-alt-gg.hu", text = "Support page (Care)" } },
-    { lobby = { href = "https://lobby.ctrl-alt-gg.hu", text = "Lobby" } },
-    { bracket = { href = "https://bracket.ctrl-alt-gg.hu", text = "Bracket" } },
-    { streams = { href = "https://streams.ctrl-alt-gg.hu", text = "Streams" } },
-    { filehost = { href = "https://filehost.ctrl-alt-gg.hu", text = "Filehost" } },
-    { servers = { href = "https://servers.ctrl-alt-gg.hu", text = "Serverlist" } },
+    { homepage = "https://home.ctrl-alt-gg.hu" },
+    { care = "https://care.ctrl-alt-gg.hu" },
+    { lobby = "https://lobby.ctrl-alt-gg.hu" },
+    { bracket = "https://bracket.ctrl-alt-gg.hu" },
+    { streams = "https://streams.ctrl-alt-gg.hu" },
+    { filehost = "https://filehost.ctrl-alt-gg.hu" },
+    { servers = "https://servers.ctrl-alt-gg.hu" },
 #    { files = { href = "https://files.ctrl-alt-gg.hu", text = "Game files" } },
 #    { speedtest = { href = "https://speed.ctrl-alt-gg.hu", text = "Speedtest" } },
 #    { gcalendar = { href="https://calendar.google.com/calendar/u/0?cid=YmE3NzFiZTQ0YWUzYmFlNTgxNjU3ZmJlOWZlN2UzMjQ0MDVlODk0ZGYzOWJiZDEzZjU5OWI4Y2E5YjU3MzNhNkBncm91cC5jYWxlbmRhci5nb29nbGUuY29t", text="Schedule" } },
@@ -24,14 +25,11 @@ disableKinds = ["taxonomy", "term"]
 #    { facebook = "https://www.facebook.com/events/638642749088511" }
   ]
 
-[module]
-  [module.hugoVersion]
-    extended = true
-    min = "0.160.0"
+[module.hugoVersion]
+  min = "0.172.4"
 
 [markup.highlight]
   noClasses = false
 
-[markup.goldmark]
 [markup.goldmark.renderer]
   unsafe = true

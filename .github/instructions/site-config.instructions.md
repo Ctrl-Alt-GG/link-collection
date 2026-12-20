@@ -24,7 +24,7 @@ to this site is a config change, not a template change.
 
 ```toml
 links = [
-  { homepage = { href = "https://www.ctrl-alt-gg.hu", text = "Homepage" } },
+  { homepage = "https://home.ctrl-alt-gg.hu" },
   { care     = { href = "https://care.ctrl-alt-gg.hu", text = "Support page (Care)" } },
   { lobby    = { href = "https://lobby.ctrl-alt-gg.hu", text = "Lobby" } },
   { discord  = "https://discord.gg/…" },
@@ -45,7 +45,7 @@ Rules:
 3. **Order is display order.** The array order is the rendered order.
 4. Keep each entry on one line for diff-friendliness.
 5. **Do not delete commented-out entries.** Lines starting with `#    {` are
-   the event roadmap (servers, files, speedtest, gcalendar, facebook).
+   the event roadmap (files, speedtest, gcalendar, facebook).
    Uncomment when the corresponding portal is live; otherwise leave
    them.
 

@@ -23,7 +23,6 @@ runs:
       uses: peaceiris/actions-hugo@v3
       with:
         hugo-version: ${{ steps.hugo.outputs.version }}
-        extended: true
 
     - name: Setup Node
       uses: actions/setup-node@v6
@@ -35,10 +34,6 @@ runs:
       shell: bash
       run: npm ci
 
-    - name: Build Tailwind CSS
+    - name: Build site
       shell: bash
-      run: npm run build:css
-
-    - name: Build Hugo site
-      shell: bash
-      run: hugo --environment production --minify
+      run: npm run build
